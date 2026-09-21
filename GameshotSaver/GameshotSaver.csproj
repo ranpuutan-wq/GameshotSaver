@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <AssemblyName>ゲーム画面キャプチャ</AssemblyName>
-    <Product>ゲーム画面キャプチャ</Product>
+    <AssemblyName>GameshotSaver</AssemblyName>
+    <Product>GameshotSaver</Product>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>

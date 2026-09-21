@@ -2,7 +2,7 @@
 $ErrorActionPreference = "Stop"
 
 # --- Settings ---
-$exe = "ゲーム画面キャプチャ.exe"
+$exe = "GameshotSaver.exe"
 $rid = "win-x64"
 $config = "Release"
 $selfContained = $false       # false = runtime-dependent (smaller installer)

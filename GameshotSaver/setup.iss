@@ -1,5 +1,5 @@
-#define MyAppName "ゲーム画面キャプチャ"
-#define MyAppExe  "ゲーム画面キャプチャ.exe"
+#define MyAppName "GameshotSaver"
+#define MyAppExe  "GameshotSaver.exe"
 
 
 ; ★ MSBuild/PS から渡す /DMyPubDir="..." を優先。無ければ既定パスにフォールバック
