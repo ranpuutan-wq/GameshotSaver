@@ -35,6 +35,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- エラー音（Windowsのサウンド設定に依存せず鳴らすため埋め込む。差し替えはファイルを置き換えるだけ） -->
+    <EmbeddedResource Include="error.wav" LogicalName="GameshotSaver.error.wav" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>

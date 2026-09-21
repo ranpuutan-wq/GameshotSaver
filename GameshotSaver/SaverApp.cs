@@ -21,6 +21,7 @@ public class SaverApp : Form
 
     // 追加：効果音プレイヤー
     private readonly SoundPlayer? _shutter;
+    private readonly SoundPlayer? _error;
 
     private uint _lastClipboardSeq = 0;
 
@@ -94,6 +95,18 @@ public class SaverApp : Form
         }
         catch { _shutter = null; /* 読めなければシステム音にフォールバック */ }
 
+        // エラー音は埋め込みWAV（Windowsのサウンド設定で「システムエラー」が無音でも鳴るように）
+        try
+        {
+            var s = typeof(SaverApp).Assembly.GetManifestResourceStream("GameshotSaver.error.wav");
+            if (s != null)
+            {
+                _error = new SoundPlayer(s);
+                _error.Load();
+            }
+        }
+        catch { _error = null; /* 読めなければシステム音にフォールバック */ }
+
         LoadConfigAndApply();
 
         // ▼ トレイメニューに「設定…」を追加
@@ -160,6 +173,7 @@ public class SaverApp : Form
         try { UpdateMonitoring(false); } catch { }
         try { _tray.Visible = false; _tray.Dispose(); } catch { }
         try { _shutter?.Dispose(); } catch { }
+        try { _error?.Dispose(); } catch { }
 
         base.OnFormClosed(e);
     }
@@ -329,9 +343,18 @@ public class SaverApp : Form
         catch { /* 音で失敗してもアプリは落とさない */ }
     }
 
-    private static void PlayError()
+    private void PlayError()
     {
-        try { SystemSounds.Hand.Play(); }
+        try
+        {
+            if (_error != null)
+            {
+                _shutter?.Stop();
+                _error.Stop();
+                _error.Play();   // 非同期で鳴る
+            }
+            else SystemSounds.Hand.Play();            // フォールバック
+        }
         catch { /* 音で失敗してもアプリは落とさない */ }
     }
 

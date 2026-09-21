@@ -26,6 +26,8 @@ AppId={{F2D2A6A8-4841-4C47-817E-8B1F055291DA}
 AppName={#MyAppName}
 ; バージョン表示は内部に保持（行末コメントは値に含まれてしまうため別行に書く）
 AppVersion={#MyAppVer}
+; アプリ一覧の表示名（既定は「名前 バージョン x.x」で冗長なため名前のみ。バージョンは別欄に出る）
+UninstallDisplayName={#MyAppName}
 
 ; ★現在ユーザーを基本に。必要ならダイアログで全ユーザーも選べる
 PrivilegesRequired=lowest
